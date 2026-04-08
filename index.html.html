@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadCloser Solutions – Turn Leads into Revenue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  --navy:    #0D1B2A;
+  --deep:    #07111C;
+  --blue:    #1A3A5C;
+  --accent:  #F4C430;
+  --gold:    #E8B800;
+  --green:   #2E7D32;
+  --teal:    #1B7F7F;
+  --white:   #FFFFFF;
+  --off:     #F0F4F8;
+  --muted:   #8FA0B4;
+  --card-bg: rgba(255,255,255,0.04);
+  --border:  rgba(255,255,255,0.08);
+  --shadow:  0 24px 80px rgba(0,0,0,0.5);
+  --glow:    0 0 40px rgba(244,196,48,0.25);
+  --r:       14px;
+  --r-lg:    22px;
+  --trans:   all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--deep);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+.section    { padding: 110px 0; }
+.section-sm { padding: 72px 0; }
+
+.tag {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(244,196,48,0.1);
+  border: 1px solid rgba(244,196,48,0.25);
+  padding: 6px 18px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+}
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+.section-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 580px;
+  line-height: 1.8;
+}
+.highlight { color: var(--accent); }
+.center    { text-align: center; }
+.center .section-sub { margin: 0 auto; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 16px 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--trans);
+  border: none;
+  outline: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  color: var(--navy);
+  box-shadow: 0 8px 30px rgba(244,196,48,0.35);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(244,196,48,0.5);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.25);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(244,196,48,0.06);
+}
+
+/* ============================================================
+   NOISE OVERLAY
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: var(--trans);
+}
+#navbar.scrolled {
+  background: rgba(7,17,28,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Montserrat', sans-serif;
+}
+.logo-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #1A3A5C, #0D5B8A);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.logo-icon::after {
+  content: '';
+  position: absolute;
+  bottom: 6px; right: 6px;
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.logo-text { line-height: 1.1; }
+.logo-text strong { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+.logo-text strong span { color: var(--accent); }
+.logo-text small { font-size: 10px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; font-weight: 600; display: block; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-links a {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  padding: 8px 14px;
+  border-radius: 7px;
+  transition: var(--trans);
+  font-family: 'Montserrat', sans-serif;
+}
+.nav-links a:hover { color: var(--accent); background: rgba(244,196,48,0.07); }
+.nav-cta { margin-left: 12px; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--trans);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 72px; left: 0; right: 0;
+  background: rgba(7,17,28,0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 28px 30px;
+  z-index: 999;
+  flex-direction: column;
+  gap: 4px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  padding: 12px 16px;
+  border-radius: 10px;
+  transition: var(--trans);
+}
+.mobile-menu a:hover { background: rgba(244,196,48,0.08); color: var(--accent); }
+.mobile-menu .btn { margin-top: 12px; justify-content: center; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 70% at 60% 40%, rgba(26,58,92,0.5) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 50% at 20% 80%, rgba(244,196,48,0.06) 0%, transparent 50%),
+              linear-gradient(180deg, #07111C 0%, #0D1B2A 100%);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,196,48,0.08), transparent 70%);
+  top: 10%; right: -100px;
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(244,196,48,0.1);
+  border: 1px solid rgba(244,196,48,0.3);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 28px;
+}
+.hero-badge .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:0.5; transform:scale(1.4); } }
+
+.hero-h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 500px;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px; }
+.hero-stats {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+.stat-item { }
+.stat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  display: block;
+}
+.stat-lbl { font-size: 12px; color: var(--muted); letter-spacing: 0.5px; }
+
+/* Hero Right – Visual */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-card-main {
+  background: linear-gradient(135deg, rgba(26,58,92,0.8), rgba(13,27,42,0.9));
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 36px;
+  width: 100%;
+  max-width: 400px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.hero-card-main::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.hc-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 8px; font-family: 'Montserrat', sans-serif; }
+.hc-value { font-family: 'Montserrat', sans-serif; font-size: 2.6rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+.hc-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
+.hc-bar-wrap { margin-bottom: 22px; }
+.hc-bar-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 7px; }
+.hc-bar-track { height: 8px; background: rgba(255,255,255,0.07); border-radius: 10px; overflow: hidden; }
+.hc-bar-fill { height: 100%; border-radius: 10px; }
+.fill-gold { background: linear-gradient(90deg, var(--accent), var(--gold)); }
+.fill-blue { background: linear-gradient(90deg, #2196F3, #42A5F5); }
+.fill-green { background: linear-gradient(90deg, #4CAF50, #81C784); }
+.hc-divider { height: 1px; background: var(--border); margin: 20px 0; }
+.hc-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.hc-row:last-child { margin-bottom: 0; }
+.hc-dot { width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+.hc-row-left { display: flex; align-items: center; font-size: 13px; color: var(--muted); }
+.hc-row-right { font-size: 13px; font-weight: 700; font-family: 'Montserrat', sans-serif; }
+
+.hero-float-1, .hero-float-2 {
+  position: absolute;
+  background: rgba(13,27,42,0.95);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 18px;
+  backdrop-filter: blur(10px);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+}
+.hero-float-1 { top: -20px; right: -20px; color: #4CAF50; }
+.hero-float-1 span { font-size: 18px; margin-right: 6px; }
+.hero-float-2 { bottom: -20px; left: -20px; color: var(--accent); }
+.hero-float-2 span { font-size: 18px; margin-right: 6px; }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{ transform:translateX(-50%) translateY(0); } 50%{ transform:translateX(-50%) translateY(-6px); } }
+.scroll-indicator::after {
+  content: '';
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+#about {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--deep) 100%);
+  position: relative;
+  overflow: hidden;
+}
+#about::before {
+  content: '';
+  position: absolute;
+  left: -200px; top: -200px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,58,92,0.3), transparent 70%);
+  pointer-events: none;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+}
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
+}
+.about-icon-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.about-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+.about-icon.gold { background: rgba(244,196,48,0.12); }
+.about-icon.blue { background: rgba(33,150,243,0.12); }
+.about-icon.green { background: rgba(76,175,80,0.12); }
+.about-timeline { }
+.tl-item { display: flex; gap: 18px; margin-bottom: 22px; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-num {
+  width: 36px; height: 36px; min-width: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800;
+  font-family: 'Montserrat', sans-serif;
+}
+.tl-content h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.tl-content p { font-size: 13.5px; color: var(--muted); }
+
+.about-float {
+  position: absolute;
+  right: -24px; bottom: -24px;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  color: var(--navy);
+  padding: 18px 24px;
+  border-radius: var(--r);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: var(--glow);
+}
+.about-float small { display: block; font-size: 11px; font-weight: 600; opacity: 0.7; }
+
+/* ============================================================
+   WHY CHOOSE US
+   ============================================================ */
+#why {
+  background: var(--deep);
+  position: relative;
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+.why-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 30px 24px;
+  text-align: center;
+  transition: var(--trans);
+  position: relative;
+  overflow: hidden;
+}
+.why-card:hover {
+  border-color: rgba(244,196,48,0.4);
+  background: rgba(244,196,48,0.04);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+.why-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: var(--trans);
+}
+.why-card:hover::after { opacity: 1; }
+.why-emoji { font-size: 36px; margin-bottom: 16px; }
+.why-card h4 { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+.why-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+#services {
+  background: linear-gradient(180deg, var(--deep) 0%, var(--navy) 100%);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.srv-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 36px 30px;
+  transition: var(--trans);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+.srv-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(244,196,48,0.04), transparent);
+  opacity: 0;
+  transition: var(--trans);
+}
+.srv-card:hover::before { opacity: 1; }
+.srv-card:hover {
+  border-color: rgba(244,196,48,0.3);
+  transform: translateY(-6px);
+  box-shadow: 0 28px 70px rgba(0,0,0,0.4);
+}
+.srv-icon {
+  width: 60px; height: 60px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin-bottom: 22px;
+  background: linear-gradient(135deg, rgba(26,58,92,0.8), rgba(13,27,42,0.8));
+  border: 1px solid var(--border);
+}
+.srv-card h3 { font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+.srv-card > p { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; line-height: 1.75; }
+.srv-benefits { margin-bottom: 20px; }
+.srv-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  padding: 5px 0;
+}
+.srv-benefits li::before {
+  content: '✓';
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12px;
+  margin-top: 1px;
+  min-width: 14px;
+}
+.srv-use-case {
+  background: rgba(244,196,48,0.06);
+  border: 1px solid rgba(244,196,48,0.15);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+.srv-use-case strong { color: var(--accent); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+
+/* ============================================================
+   PRICING
+   ============================================================ */
+#pricing {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+#pricing::before {
+  content: '';
+  position: absolute;
+  right: -300px; top: -200px;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,196,48,0.05), transparent 60%);
+}
+.pricing-tables {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 56px 0 60px;
+}
+.price-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 36px 30px;
+  position: relative;
+  transition: var(--trans);
+}
+.price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.price-card.featured {
+  background: linear-gradient(135deg, rgba(26,58,92,0.6), rgba(13,27,42,0.8));
+  border-color: rgba(244,196,48,0.4);
+  box-shadow: 0 0 60px rgba(244,196,48,0.1);
+}
+.price-badge {
+  position: absolute;
+  top: -14px; left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 20px;
+  font-family: 'Montserrat', sans-serif;
+  white-space: nowrap;
+}
+.price-card h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.price-card .price-desc { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.price-range {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--accent);
+  margin-bottom: 6px;
+  line-height: 1;
+}
+.price-range small { font-size: 14px; color: var(--muted); font-weight: 400; }
+.price-divider { height: 1px; background: var(--border); margin: 22px 0; }
+.price-features li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.7);
+  padding: 7px 0;
+}
+.price-features li::before {
+  content: '→';
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.pricing-models { margin-top: 60px; }
+.pricing-models h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px; font-weight: 800;
+  margin-bottom: 28px;
+  text-align: center;
+}
+.models-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.model-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px;
+  text-align: center;
+  position: relative;
+  transition: var(--trans);
+}
+.model-card.best {
+  background: linear-gradient(135deg, rgba(244,196,48,0.08), rgba(244,196,48,0.03));
+  border-color: rgba(244,196,48,0.4);
+}
+.model-card:hover { transform: translateY(-3px); }
+.model-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--accent);
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 14px;
+  font-family: 'Montserrat', sans-serif;
+}
+.model-card h4 { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.model-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+/* ============================================================
+   HOW WE WORK
+   ============================================================ */
+#how {
+  background: var(--deep);
+  overflow: hidden;
+}
+.steps-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin-top: 64px;
+  position: relative;
+}
+.steps-row::before {
+  content: '';
+  position: absolute;
+  top: 32px; left: 60px; right: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--teal), var(--blue));
+}
+.step-item {
+  flex: 1;
+  text-align: center;
+  padding: 0 16px;
+  position: relative;
+}
+.step-num {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), #0D5B8A);
+  border: 3px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0 auto 24px;
+  position: relative;
+  z-index: 1;
+  transition: var(--trans);
+  box-shadow: 0 0 0 6px rgba(244,196,48,0.08);
+}
+.step-item:hover .step-num {
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  color: var(--navy);
+  box-shadow: var(--glow);
+  transform: scale(1.08);
+}
+.step-icon { font-size: 28px; display: block; margin-bottom: 12px; }
+.step-item h4 { font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.step-item p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* ============================================================
+   INDUSTRIES
+   ============================================================ */
+#industries {
+  background: linear-gradient(180deg, var(--deep) 0%, var(--navy) 100%);
+}
+.industries-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+.ind-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 32px 26px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: var(--trans);
+}
+.ind-card:hover {
+  border-color: rgba(244,196,48,0.35);
+  background: rgba(244,196,48,0.04);
+  transform: translateX(6px);
+}
+.ind-icon {
+  font-size: 36px;
+  width: 64px; height: 64px;
+  min-width: 64px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(26,58,92,0.9), rgba(13,27,42,0.9));
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+}
+.ind-card h4 { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+.ind-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* ============================================================
+   VALUE IMPACT
+   ============================================================ */
+#impact {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+#impact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.impact-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.impact-compare {
+  display: flex;
+  gap: 24px;
+  margin-top: 40px;
+}
+.compare-col {
+  flex: 1;
+  border-radius: var(--r);
+  padding: 28px;
+  text-align: center;
+}
+.compare-col.without {
+  background: rgba(255,59,48,0.08);
+  border: 1px solid rgba(255,59,48,0.2);
+}
+.compare-col.with {
+  background: rgba(76,175,80,0.08);
+  border: 1px solid rgba(76,175,80,0.25);
+}
+.compare-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 14px; font-family: 'Montserrat', sans-serif; }
+.without .compare-label { color: #FF3B30; }
+.with .compare-label { color: #4CAF50; }
+.compare-num { font-family: 'Montserrat', sans-serif; font-size: 2.8rem; font-weight: 900; margin-bottom: 4px; display: block; }
+.without .compare-num { color: #FF6B6B; }
+.with .compare-num { color: #81C784; }
+.compare-sub { font-size: 12px; color: var(--muted); }
+.compare-tag {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+}
+.without .compare-tag { background: rgba(255,59,48,0.15); color: #FF6B6B; }
+.with .compare-tag { background: rgba(76,175,80,0.15); color: #81C784; }
+
+.impact-chart {
+  position: relative;
+}
+.impact-big-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(5rem, 10vw, 8rem);
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  opacity: 0.15;
+  position: absolute;
+  top: -40px; right: -20px;
+  pointer-events: none;
+}
+.roi-card {
+  background: linear-gradient(135deg, rgba(26,58,92,0.7), rgba(13,27,42,0.9));
+  border: 1px solid rgba(244,196,48,0.3);
+  border-radius: var(--r-lg);
+  padding: 40px;
+  box-shadow: var(--glow);
+  position: relative;
+}
+.roi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
+}
+.roi-title { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 28px; }
+.roi-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.roi-row:last-child { border-bottom: none; }
+.roi-row-label { font-size: 14px; color: var(--muted); }
+.roi-row-val { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; }
+.roi-row-val.pos { color: #4CAF50; }
+.roi-row-val.neg { color: #FF6B6B; }
+.roi-row-val.accent { color: var(--accent); }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+#faq {
+  background: var(--deep);
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 56px;
+}
+.faq-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: var(--trans);
+}
+.faq-item.open {
+  border-color: rgba(244,196,48,0.3);
+  background: rgba(244,196,48,0.03);
+}
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  gap: 16px;
+  user-select: none;
+}
+.faq-q .faq-icon {
+  width: 28px; height: 28px; min-width: 28px;
+  border-radius: 50%;
+  background: rgba(244,196,48,0.1);
+  border: 1px solid rgba(244,196,48,0.25);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  font-size: 16px;
+  transition: var(--trans);
+  font-style: normal;
+}
+.faq-item.open .faq-icon { background: var(--accent); color: var(--navy); transform: rotate(45deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  padding: 0 24px;
+}
+.faq-item.open .faq-a {
+  max-height: 300px;
+  padding: 0 24px 22px;
+}
+.faq-a p { font-size: 13.5px; color: var(--muted); line-height: 1.75; }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+#contact {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--deep) 100%);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  align-items: start;
+  margin-top: 56px;
+}
+.contact-info h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 28px; }
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.c-icon {
+  width: 46px; height: 46px; min-width: 46px;
+  border-radius: 12px;
+  background: rgba(244,196,48,0.1);
+  border: 1px solid rgba(244,196,48,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.contact-item h5 { font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.contact-item p { font-size: 15px; font-weight: 600; }
+.contact-item a { font-size: 15px; font-weight: 600; color: var(--accent); }
+.contact-item a:hover { text-decoration: underline; }
+
+.contact-form {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 44px;
+  position: relative;
+  overflow: hidden;
+}
+.contact-form::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
+}
+.contact-form h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.contact-form p { font-size: 13.5px; color: var(--muted); margin-bottom: 28px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; font-family: 'Montserrat', sans-serif; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 14.5px;
+  transition: var(--trans);
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: rgba(244,196,48,0.5);
+  background: rgba(244,196,48,0.04);
+  box-shadow: 0 0 0 3px rgba(244,196,48,0.1);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+.form-group select option { background: var(--navy); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-submit { width: 100%; margin-top: 8px; justify-content: center; font-size: 15px; padding: 18px; }
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 28px;
+}
+.form-success.show { display: block; }
+.form-success .check { font-size: 48px; display: block; margin-bottom: 14px; }
+.form-success h4 { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; margin-bottom: 8px; color: #4CAF50; }
+.form-success p { font-size: 14px; color: var(--muted); }
+
+/* ============================================================
+   CTA BANNER
+   ============================================================ */
+#cta-banner {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #0D1B2A, #07111C);
+  position: relative;
+  overflow: hidden;
+}
+#cta-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(244,196,48,0.07), transparent 60%);
+}
+.cta-inner {
+  position: relative;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.cta-inner h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+.cta-inner p { font-size: 1.05rem; color: var(--muted); margin-bottom: 40px; line-height: 1.8; }
+.cta-inner .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-tagline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-style: italic;
+  margin-bottom: 28px;
+  display: block;
+  opacity: 0.9;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--deep);
+  border-top: 1px solid var(--border);
+  padding: 72px 0 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.3fr;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 36px;
+}
+.footer-brand p { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin: 16px 0 22px; max-width: 280px; }
+.social-links { display: flex; gap: 10px; }
+.social-link {
+  width: 38px; height: 38px;
+  border-radius: 9px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  transition: var(--trans);
+  cursor: pointer;
+}
+.social-link:hover { background: rgba(244,196,48,0.1); border-color: rgba(244,196,48,0.3); }
+.footer-col h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 14px; color: rgba(255,255,255,0.6); transition: var(--trans); }
+.footer-col ul li a:hover { color: var(--accent); padding-left: 4px; }
+.footer-contact li { font-size: 14px; color: rgba(255,255,255,0.6); display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.footer-contact li .fi { font-size: 15px; color: var(--accent); min-width: 20px; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+.footer-bottom p { font-size: 13px; color: var(--muted); }
+.footer-bottom .made { font-size: 13px; color: var(--muted); }
+.footer-bottom .made span { color: var(--accent); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-up-delay-1 { transition-delay: 0.1s; }
+.fade-up-delay-2 { transition-delay: 0.2s; }
+.fade-up-delay-3 { transition-delay: 0.3s; }
+.fade-up-delay-4 { transition-delay: 0.4s; }
+.fade-up-delay-5 { transition-delay: 0.5s; }
+
+/* Width animations for bars */
+@keyframes barGrow {
+  from { width: 0; }
+}
+.hc-bar-fill { animation: barGrow 1.5s ease forwards; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .why-grid { grid-template-columns: repeat(3, 1fr); }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .industries-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-ctas { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .hero-visual { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-visual { order: -1; }
+  .steps-row { flex-direction: column; align-items: center; gap: 32px; }
+  .steps-row::before { display: none; }
+  .impact-inner { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .pricing-tables { grid-template-columns: 1fr; }
+  .models-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: 1fr; }
+  .industries-grid { grid-template-columns: 1fr; }
+  .impact-compare { flex-direction: column; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .contact-form { padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="2" y="12" width="3" height="8" rx="1" fill="#4CAF50"/>
+            <rect x="6.5" y="8" width="3" height="12" rx="1" fill="#2E7D32"/>
+            <rect x="11" y="5" width="3" height="15" rx="1" fill="#1565C0"/>
+            <rect x="15.5" y="2" width="3" height="18" rx="1" fill="#1976D2"/>
+            <path d="M3 14 L9 8 L13 10 L19 3" stroke="#F4C430" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17 2 L20 2 L20 5" stroke="#F4C430" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <strong>Lead<span>Closer</span></strong>
+          <small>Solutions</small>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#how">How We Work</a>
+        <a href="#industries">Industries</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a href="#contact" class="btn btn-primary nav-cta">Get Started</a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#pricing" onclick="closeMobile()">Pricing</a>
+  <a href="#how" onclick="closeMobile()">How We Work</a>
+  <a href="#industries" onclick="closeMobile()">Industries</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#contact" class="btn btn-primary" onclick="closeMobile()">Get Started →</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Result-Driven Lead Conversion
+        </div>
+        <h1 class="hero-h1">
+          Turn Your Leads<br>into <span class="highlight">Paying</span><br>Customers
+        </h1>
+        <p class="hero-sub">
+          We help businesses convert enquiries into revenue through structured follow-ups, professional communication, and data-driven closing strategies.
+        </p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Get Started Free →</a>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">2×</span>
+            <span class="stat-lbl">Conversion Rate</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">500+</span>
+            <span class="stat-lbl">Clients Served</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">98%</span>
+            <span class="stat-lbl">Client Retention</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-float-1"><span>📈</span> +142% Revenue Growth</div>
+        <div class="hero-card-main">
+          <div class="hc-label">Conversion Dashboard</div>
+          <div class="hc-value">87%</div>
+          <div class="hc-sub">Lead Conversion Rate — This Month</div>
+
+          <div class="hc-bar-wrap">
+            <div class="hc-bar-top">
+              <span style="font-size:12px;color:var(--muted)">Cold Leads</span>
+              <span style="font-size:12px;font-weight:700;color:var(--accent)">72%</span>
+            </div>
+            <div class="hc-bar-track"><div class="hc-bar-fill fill-gold" style="width:72%"></div></div>
+          </div>
+          <div class="hc-bar-wrap">
+            <div class="hc-bar-top">
+              <span style="font-size:12px;color:var(--muted)">Warm Enquiries</span>
+              <span style="font-size:12px;font-weight:700;color:#42A5F5">88%</span>
+            </div>
+            <div class="hc-bar-track"><div class="hc-bar-fill fill-blue" style="width:88%"></div></div>
+          </div>
+          <div class="hc-bar-wrap" style="margin-bottom:0">
+            <div class="hc-bar-top">
+              <span style="font-size:12px;color:var(--muted)">Follow-Up Closed</span>
+              <span style="font-size:12px;font-weight:700;color:#81C784">94%</span>
+            </div>
+            <div class="hc-bar-track"><div class="hc-bar-fill fill-green" style="width:94%"></div></div>
+          </div>
+
+          <div class="hc-divider"></div>
+
+          <div class="hc-row">
+            <div class="hc-row-left"><span class="hc-dot" style="background:#F4C430"></span>Appointments Set</div>
+            <div class="hc-row-right" style="color:#F4C430">+248 this month</div>
+          </div>
+          <div class="hc-row">
+            <div class="hc-row-left"><span class="hc-dot" style="background:#42A5F5"></span>Deals Closed</div>
+            <div class="hc-row-right" style="color:#42A5F5">+183 this month</div>
+          </div>
+          <div class="hc-row">
+            <div class="hc-row-left"><span class="hc-dot" style="background:#81C784"></span>Revenue Generated</div>
+            <div class="hc-row-right" style="color:#81C784">₹14.2L+</div>
+          </div>
+        </div>
+        <div class="hero-float-2"><span>🎯</span> 94% Follow-Up Success</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">Scroll</div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual fade-up">
+        <div class="about-card">
+          <div class="about-icon-row">
+            <div class="about-icon gold">🎯</div>
+            <div class="about-icon blue">📞</div>
+            <div class="about-icon green">📊</div>
+          </div>
+          <div class="about-timeline">
+            <div class="tl-item">
+              <div class="tl-num">1</div>
+              <div class="tl-content">
+                <h4>We Receive Your Leads</h4>
+                <p>You share raw enquiries — website forms, missed calls, social DMs, or walk-ins.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-num">2</div>
+              <div class="tl-content">
+                <h4>We Engage Professionally</h4>
+                <p>Our trained closers reach out with the right message at the right time.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-num">3</div>
+              <div class="tl-content">
+                <h4>We Follow Up Systematically</h4>
+                <p>Structured multi-touch follow-up until the lead makes a decision.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-num">4</div>
+              <div class="tl-content">
+                <h4>You Get Paying Customers</h4>
+                <p>Revenue hits your account. You pay us only for results with our PPC model.</p>
+              </div>
+            </div>
+          </div>
+          <div class="about-float">
+            2× More Conversions
+            <small>Guaranteed Performance</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up fade-up-delay-2">
+        <div class="tag">Who We Are</div>
+        <h2 class="section-title">
+          India's Premier <span class="highlight">Lead Conversion</span> Partner
+        </h2>
+        <p class="section-sub" style="margin-bottom:24px">
+          LeadCloser Solutions is a result-driven lead conversion service that helps businesses turn enquiries into paying customers. We bridge the gap between interest and revenue using structured follow-up systems, professional communication, and proven closing techniques.
+        </p>
+        <p class="section-sub" style="margin-bottom:36px">
+          Based in Coimbatore, Tamil Nadu, we serve businesses across India — from startups to established enterprises — who are tired of watching leads go cold and revenue stay on the table.
+        </p>
+        <div style="display:flex;gap:28px;flex-wrap:wrap;">
+          <div>
+            <div class="stat-num" style="font-family:'Montserrat',sans-serif;font-size:2.2rem;font-weight:900;color:var(--accent)">₹14L+</div>
+            <div style="font-size:13px;color:var(--muted)">Revenue Generated</div>
+          </div>
+          <div>
+            <div class="stat-num" style="font-family:'Montserrat',sans-serif;font-size:2.2rem;font-weight:900;color:var(--accent)">6</div>
+            <div style="font-size:13px;color:var(--muted)">Industries Served</div>
+          </div>
+          <div>
+            <div class="stat-num" style="font-family:'Montserrat',sans-serif;font-size:2.2rem;font-weight:900;color:var(--accent)">24hr</div>
+            <div style="font-size:13px;color:var(--muted)">Response Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+     ============================================================ -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="center fade-up">
+      <div class="tag">Why LeadCloser</div>
+      <h2 class="section-title">Built for Results,<br>Not Just Activity</h2>
+      <p class="section-sub">We don't just make calls — we create conversions. Every action we take is aligned with your revenue goals.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up fade-up-delay-1">
+        <div class="why-emoji">🚀</div>
+        <h4>Result-Driven Execution</h4>
+        <p>Every action is tied to measurable outcomes. No fluff, no guesswork — only conversions.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-2">
+        <div class="why-emoji">📈</div>
+        <h4>Increased Conversion Rates</h4>
+        <p>On average, our clients see 2× more conversions from the same volume of leads.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-3">
+        <div class="why-emoji">🤝</div>
+        <h4>Professional Communication</h4>
+        <p>Trained closers who represent your brand with trust, empathy, and persuasion.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-4">
+        <div class="why-emoji">💳</div>
+        <h4>Flexible Pricing Models</h4>
+        <p>Pay per conversion, monthly plans, or hybrid — you choose what works best for you.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-5">
+        <div class="why-emoji">💰</div>
+        <h4>ROI-Focused Approach</h4>
+        <p>Every rupee you spend with us generates measurable, trackable return on investment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="center fade-up">
+      <div class="tag">Our Services</div>
+      <h2 class="section-title">Everything You Need to<br><span class="highlight">Close More Deals</span></h2>
+      <p class="section-sub">From the first contact to final conversion — we handle the entire pipeline so you can focus on running your business.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="srv-card fade-up fade-up-delay-1">
+        <div class="srv-icon">📞</div>
+        <h3>Lead Conversion Calling</h3>
+        <p>Our trained sales callers contact your fresh leads within hours, not days — dramatically increasing your conversion window.</p>
+        <ul class="srv-benefits">
+          <li>Immediate response to enquiries</li>
+          <li>Trained objection handling</li>
+          <li>CRM-integrated call tracking</li>
+          <li>Post-call reporting & insights</li>
+        </ul>
+        <div class="srv-use-case">
+          <strong>Use Case</strong>
+          A real estate developer receives 80 leads/month. Our callers contact each within 2 hours, increasing site visits by 60%.
+        </div>
+      </div>
+
+      <div class="srv-card fade-up fade-up-delay-2">
+        <div class="srv-icon">🎯</div>
+        <h3>Follow-Up & Sales Closing</h3>
+        <p>Most sales happen after 5+ follow-ups. We implement structured multi-touch follow-up sequences that close deals competitors give up on.</p>
+        <ul class="srv-benefits">
+          <li>5-step follow-up sequences</li>
+          <li>Customised per lead temperature</li>
+          <li>SMS + Call + WhatsApp follow-up</li>
+          <li>Professional closing techniques</li>
+        </ul>
+        <div class="srv-use-case">
+          <strong>Use Case</strong>
+          An education institute converts 3 out of 10 enquiries to enrollments. After 30 days with us, they convert 7 out of 10.
+        </div>
+      </div>
+
+      <div class="srv-card fade-up fade-up-delay-3">
+        <div class="srv-icon">📅</div>
+        <h3>Appointment Setting</h3>
+        <p>Fill your calendar with high-quality, pre-qualified appointments so your team meets only serious buyers — not time-wasters.</p>
+        <ul class="srv-benefits">
+          <li>Pre-qualification of prospects</li>
+          <li>Calendar syncing & reminders</li>
+          <li>No-show reduction strategies</li>
+          <li>Warm handoffs to your team</li>
+        </ul>
+        <div class="srv-use-case">
+          <strong>Use Case</strong>
+          An insurance agency books 4–5 meetings/week vs 1–2 they were getting before. Their closure rate doubles.
+        </div>
+      </div>
+
+      <div class="srv-card fade-up fade-up-delay-1">
+        <div class="srv-icon">💬</div>
+        <h3>Customer Engagement</h3>
+        <p>Proactive engagement with your existing customers to increase retention, upsell opportunities, and word-of-mouth referrals.</p>
+        <ul class="srv-benefits">
+          <li>Satisfaction follow-up calls</li>
+          <li>Upsell & cross-sell outreach</li>
+          <li>Referral generation campaigns</li>
+          <li>Churn prevention strategies</li>
+        </ul>
+        <div class="srv-use-case">
+          <strong>Use Case</strong>
+          A SaaS company reduces churn by 35% and generates 20% more revenue from existing customers in 90 days.
+        </div>
+      </div>
+
+      <div class="srv-card fade-up fade-up-delay-2">
+        <div class="srv-icon">🔄</div>
+        <h3>Inbound & Outbound Call Support</h3>
+        <p>Full-spectrum call handling — from answering customer queries to running targeted outbound campaigns for new business.</p>
+        <ul class="srv-benefits">
+          <li>24/7 inbound call handling</li>
+          <li>Targeted outbound campaigns</li>
+          <li>Script-based quality control</li>
+          <li>Real-time performance reporting</li>
+        </ul>
+        <div class="srv-use-case">
+          <strong>Use Case</strong>
+          An FMCG brand outsources their dealer outreach. We call 500 retailers/month, placing orders they were missing entirely.
+        </div>
+      </div>
+
+      <div class="srv-card fade-up fade-up-delay-3">
+        <div class="srv-icon">🌐</div>
+        <h3>Multi-Language Support</h3>
+        <p>Break language barriers and reach customers in their preferred language — Tamil, Hindi, English, Malayalam, Telugu, and more.</p>
+        <ul class="srv-benefits">
+          <li>Tamil, Hindi, English proficiency</li>
+          <li>Malayalam & Telugu support</li>
+          <li>Regional market expertise</li>
+          <li>Cultural context-aware scripts</li>
+        </ul>
+        <div class="srv-use-case">
+          <strong>Use Case</strong>
+          A pan-India finance company sees 40% improvement in Tamil Nadu conversions after switching to regional-language follow-ups.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING
+     ============================================================ -->
+<section id="pricing" class="section">
+  <div class="container">
+    <div class="center fade-up">
+      <div class="tag">Transparent Pricing</div>
+      <h2 class="section-title">Pay for <span class="highlight">Results</span>, Not Promises</h2>
+      <p class="section-sub">Clear, fair pricing aligned with the value we deliver. No hidden fees, no long-term lock-ins.</p>
+    </div>
+    <div class="pricing-tables">
+      <div class="price-card fade-up fade-up-delay-1">
+        <h3>Lead Conversion</h3>
+        <div class="price-desc">Per successful conversion</div>
+        <div class="price-range">₹300–₹2,500 <small>/ conversion</small></div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Calling within 2 hours</li>
+          <li>3-step follow-up sequence</li>
+          <li>Conversion reporting</li>
+          <li>CRM integration available</li>
+        </ul>
+      </div>
+      <div class="price-card featured fade-up fade-up-delay-2">
+        <div class="price-badge">⭐ Most Popular</div>
+        <h3>Follow-Up Closing</h3>
+        <div class="price-desc">Premium closing service</div>
+        <div class="price-range">₹500–₹5,000 <small>/ conversion</small></div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>5-step multi-touch follow-up</li>
+          <li>WhatsApp + Call + SMS</li>
+          <li>Dedicated closer assigned</li>
+          <li>Weekly performance review</li>
+        </ul>
+      </div>
+      <div class="price-card fade-up fade-up-delay-3">
+        <h3>Appointment Setting</h3>
+        <div class="price-desc">Pre-qualified meetings</div>
+        <div class="price-range">₹500–₹3,000 <small>/ appointment</small></div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Lead pre-qualification</li>
+          <li>Calendar syncing</li>
+          <li>Reminder & confirmation calls</li>
+          <li>No-show guarantee</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Monthly / Engagement Plans -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:56px" class="fade-up">
+      <div class="price-card">
+        <h3>Customer Engagement</h3>
+        <div class="price-desc">Monthly retention & upsell</div>
+        <div class="price-range">₹10,000–₹40,000 <small>/ month</small></div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Existing customer follow-ups</li>
+          <li>Upsell campaigns</li>
+          <li>Referral generation</li>
+          <li>Monthly performance report</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Full Call Support</h3>
+        <div class="price-desc">Inbound + Outbound coverage</div>
+        <div class="price-range">₹15,000–₹50,000 <small>/ month</small></div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Dedicated call team</li>
+          <li>Inbound & outbound</li>
+          <li>Real-time dashboards</li>
+          <li>+20–50% for multi-language</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Pricing Models -->
+    <div class="pricing-models fade-up">
+      <h3>Choose Your Pricing Model</h3>
+      <div class="models-grid">
+        <div class="model-card best">
+          <div class="model-tag">★ Best Value</div>
+          <h4>Pay Per Conversion</h4>
+          <p>You only pay when we deliver a confirmed conversion. Zero risk, maximum accountability. Perfect for businesses that want results-first pricing.</p>
+        </div>
+        <div class="model-card">
+          <h4>Monthly Plan</h4>
+          <p>A fixed monthly retainer for consistent, ongoing lead conversion support. Ideal for businesses with high lead volumes seeking predictable costs.</p>
+        </div>
+        <div class="model-card">
+          <h4>Hybrid Model</h4>
+          <p style="font-size:14px;color:var(--accent);font-weight:700;margin-bottom:8px">₹10,000/mo + ₹500/conversion</p>
+          <p>A balanced approach combining base retainer for team availability with per-conversion fees to keep everyone motivated for results.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW WE WORK
+     ============================================================ -->
+<section id="how" class="section">
+  <div class="container">
+    <div class="center fade-up">
+      <div class="tag">Our Process</div>
+      <h2 class="section-title">From Lead to Revenue in<br><span class="highlight">5 Clear Steps</span></h2>
+      <p class="section-sub">A battle-tested process refined over hundreds of campaigns across multiple industries.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step-item fade-up fade-up-delay-1">
+        <div class="step-num">01</div>
+        <span class="step-icon">📥</span>
+        <h4>Leads Received</h4>
+        <p>You forward leads from any source — forms, calls, ads, social media, referrals, or walk-ins.</p>
+      </div>
+      <div class="step-item fade-up fade-up-delay-2">
+        <div class="step-num">02</div>
+        <span class="step-icon">📞</span>
+        <h4>Immediate Contact</h4>
+        <p>Our team reaches out within 2 hours while your lead is still warm and most receptive.</p>
+      </div>
+      <div class="step-item fade-up fade-up-delay-3">
+        <div class="step-num">03</div>
+        <span class="step-icon">🔁</span>
+        <h4>Structured Follow-Up</h4>
+        <p>We run a 5-touch follow-up sequence via call, WhatsApp, and SMS over 7–14 days.</p>
+      </div>
+      <div class="step-item fade-up fade-up-delay-4">
+        <div class="step-num">04</div>
+        <span class="step-icon">🤝</span>
+        <h4>Build Trust & Qualify</h4>
+        <p>We address concerns, build rapport, qualify the prospect, and prepare them for your offer.</p>
+      </div>
+      <div class="step-item fade-up fade-up-delay-5">
+        <div class="step-num">05</div>
+        <span class="step-icon">💰</span>
+        <h4>Conversion Delivered</h4>
+        <p>A confirmed customer or appointment is delivered to you. You pay only on results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     INDUSTRIES
+     ============================================================ -->
+<section id="industries" class="section">
+  <div class="container">
+    <div class="center fade-up">
+      <div class="tag">Industries We Serve</div>
+      <h2 class="section-title">Proven Results Across<br><span class="highlight">6 Key Industries</span></h2>
+      <p class="section-sub">We've honed our scripts, objection handling, and closing techniques for the unique challenges of each sector.</p>
+    </div>
+    <div class="industries-grid">
+      <div class="ind-card fade-up fade-up-delay-1">
+        <div class="ind-icon">🏗️</div>
+        <div>
+          <h4>Real Estate</h4>
+          <p>Convert property enquiries into site visits and bookings with urgency-driven follow-ups.</p>
+        </div>
+      </div>
+      <div class="ind-card fade-up fade-up-delay-2">
+        <div class="ind-icon">💼</div>
+        <div>
+          <h4>Insurance & Finance</h4>
+          <p>Nurture trust-sensitive leads with consultative, compliance-aware communication.</p>
+        </div>
+      </div>
+      <div class="ind-card fade-up fade-up-delay-3">
+        <div class="ind-icon">🎓</div>
+        <div>
+          <h4>Education & Training</h4>
+          <p>Enroll more students by converting enquiries into admissions with the right follow-up.</p>
+        </div>
+      </div>
+      <div class="ind-card fade-up fade-up-delay-1">
+        <div class="ind-icon">⚙️</div>
+        <div>
+          <h4>Service-Based Businesses</h4>
+          <p>Salons, clinics, consultants — we fill your calendar with confirmed appointments.</p>
+        </div>
+      </div>
+      <div class="ind-card fade-up fade-up-delay-2">
+        <div class="ind-icon">🛍️</div>
+        <div>
+          <h4>FMCG & Consumer Products</h4>
+          <p>Manage dealer outreach, retailer onboarding, and consumer follow-up at scale.</p>
+        </div>
+      </div>
+      <div class="ind-card fade-up fade-up-delay-3">
+        <div class="ind-icon">🏭</div>
+        <div>
+          <h4>Industrial & B2B</h4>
+          <p>Convert complex, long-cycle B2B enquiries with patient, professional pipeline management.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VALUE IMPACT
+     ============================================================ -->
+<section id="impact" class="section">
+  <div class="container">
+    <div class="impact-inner">
+      <div class="fade-up">
+        <div class="tag">The Impact</div>
+        <h2 class="section-title">See the Difference<br><span class="highlight">We Make</span></h2>
+        <p class="section-sub" style="margin-bottom:0">
+          On average, businesses that partner with LeadCloser Solutions see their conversion rate more than double — with the same number of leads.
+        </p>
+        <div class="impact-compare">
+          <div class="compare-col without">
+            <div class="compare-label">Without Us</div>
+            <span class="compare-num">10</span>
+            <div class="compare-sub">conversions per 100 leads</div>
+            <span class="compare-tag">10% close rate</span>
+          </div>
+          <div class="compare-col with">
+            <div class="compare-label">With LeadCloser</div>
+            <span class="compare-num">20–25</span>
+            <div class="compare-sub">conversions per 100 leads</div>
+            <span class="compare-tag">2–2.5× improvement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="impact-chart fade-up fade-up-delay-2">
+        <div class="impact-big-num">2×</div>
+        <div class="roi-card">
+          <div class="roi-title">📊 Sample ROI Calculation</div>
+          <div class="roi-row">
+            <div class="roi-row-label">Monthly Leads</div>
+            <div class="roi-row-val">100 leads</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-row-label">Before: 10% conversion</div>
+            <div class="roi-row-val neg">10 customers</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-row-label">After: 22% conversion</div>
+            <div class="roi-row-val pos">22 customers</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-row-label">Extra customers per month</div>
+            <div class="roi-row-val accent">+12 customers</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-row-label">Avg. revenue per customer</div>
+            <div class="roi-row-val">₹5,000</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-row-label">Extra revenue generated</div>
+            <div class="roi-row-val pos">₹60,000/month</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-row-label">Our fee (PPC model)</div>
+            <div class="roi-row-val neg">–₹12,000</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-row-label" style="font-weight:700;color:var(--white)">Net Profit Gain</div>
+            <div class="roi-row-val accent" style="font-size:18px">₹48,000/mo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="center fade-up">
+      <div class="tag">Got Questions?</div>
+      <h2 class="section-title">Frequently Asked<br><span class="highlight">Questions</span></h2>
+    </div>
+    <div class="faq-grid">
+
+      <div class="faq-item fade-up" onclick="toggleFaq(this)">
+        <div class="faq-q">How exactly do you charge for your services? <i class="faq-icon">+</i></div>
+        <div class="faq-a"><p>We primarily offer a Pay-Per-Conversion model — you only pay when we deliver a confirmed customer or appointment. We also offer monthly retainer plans and hybrid models (base fee + per conversion). Pricing depends on service type, industry, and lead volume. Contact us for a custom quote.</p></div>
+      </div>
+
+      <div class="faq-item fade-up fade-up-delay-1" onclick="toggleFaq(this)">
+        <div class="faq-q">What counts as a "conversion"? <i class="faq-icon">+</i></div>
+        <div class="faq-a"><p>A conversion is defined together with you before we begin — it could be a confirmed purchase, a paid enrollment, a completed appointment, a signed contract, or any action that represents revenue for your business. We only claim a conversion when the agreed milestone is achieved.</p></div>
+      </div>
+
+      <div class="faq-item fade-up fade-up-delay-2" onclick="toggleFaq(this)">
+        <div class="faq-q">Do you offer a trial period or pilot run? <i class="faq-icon">+</i></div>
+        <div class="faq-a"><p>Yes! We offer a 30-day pilot program where we handle a batch of your leads so you can see our process and results firsthand before committing to a long-term engagement. Contact us to discuss pilot terms for your industry.</p></div>
+      </div>
+
+      <div class="faq-item fade-up fade-up-delay-3" onclick="toggleFaq(this)">
+        <div class="faq-q">Which industries do you currently serve? <i class="faq-icon">+</i></div>
+        <div class="faq-a"><p>We currently serve Real Estate, Insurance & Finance, Education & Training, Service-Based Businesses (clinics, salons, consultants), FMCG & Consumer Products, and Industrial / B2B sectors. Our scripts and processes are customised for each industry's unique sales cycle and objections.</p></div>
+      </div>
+
+      <div class="faq-item fade-up fade-up-delay-1" onclick="toggleFaq(this)">
+        <div class="faq-q">How quickly do you respond to new leads? <i class="faq-icon">+</i></div>
+        <div class="faq-a"><p>We contact new leads within 2 hours of receiving them during business hours. This rapid response is critical — studies show that leads contacted within 5 minutes are 9× more likely to convert than those contacted after 30 minutes. Speed is a core part of our value.</p></div>
+      </div>
+
+      <div class="faq-item fade-up fade-up-delay-2" onclick="toggleFaq(this)">
+        <div class="faq-q">What languages can your team communicate in? <i class="faq-icon">+</i></div>
+        <div class="faq-a"><p>Our primary languages are Tamil, Hindi, and English. We also support Malayalam and Telugu. Multi-language support is available at an additional 20–50% on the base pricing, depending on the languages required and volume. This is especially effective for regional market campaigns.</p></div>
+      </div>
+
+      <div class="faq-item fade-up fade-up-delay-3" onclick="toggleFaq(this)">
+        <div class="faq-q">Will your team understand our products well enough? <i class="faq-icon">+</i></div>
+        <div class="faq-a"><p>Absolutely. Before we start, we conduct a thorough product onboarding — including your value proposition, common objections, pricing, and target customer profile. We create customised scripts specific to your business. Our team won't start calling until they're fully prepared to represent your brand.</p></div>
+      </div>
+
+      <div class="faq-item fade-up fade-up-delay-1" onclick="toggleFaq(this)">
+        <div class="faq-q">Do I need to provide a CRM or call recording system? <i class="faq-icon">+</i></div>
+        <div class="faq-a"><p>No — we can work with your existing CRM or provide our own reporting system. We send you regular updates via WhatsApp, email, or dashboards based on your preference. Call recordings are available on request for quality assurance and transparency.</p></div>
+      </div>
+
+      <div class="faq-item fade-up fade-up-delay-2" onclick="toggleFaq(this)">
+        <div class="faq-q">What if my leads are low-quality or not converting? <i class="faq-icon">+</i></div>
+        <div class="faq-a"><p>We evaluate lead quality in the first 30 days and provide feedback to help you improve your lead sources. With Pay-Per-Conversion pricing, if leads aren't converting, you don't pay for non-conversions — that's the beauty of our risk-aligned model. We'll also share insights on what's blocking conversions.</p></div>
+      </div>
+
+      <div class="faq-item fade-up fade-up-delay-3" onclick="toggleFaq(this)">
+        <div class="faq-q">How do I get started with LeadCloser Solutions? <i class="faq-icon">+</i></div>
+        <div class="faq-a"><p>It's simple — fill out our contact form below or call us at +91 8075543503. We'll schedule a free 30-minute discovery call to understand your business, lead sources, goals, and current challenges. Within 48 hours, we'll propose a custom plan with pricing. You can start sending us leads within a week.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="center fade-up">
+      <div class="tag">Let's Talk</div>
+      <h2 class="section-title">Ready to Double Your<br><span class="highlight">Conversions?</span></h2>
+      <p class="section-sub">Send us your details and we'll get back to you within 2 hours with a customised proposal for your business.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="fade-up">
+        <h3>Contact Information</h3>
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <h5>Phone / WhatsApp</h5>
+            <a href="tel:+918075543503">+91 8075543503</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📧</div>
+          <div>
+            <h5>Email</h5>
+            <a href="mailto:leadcloser.sales@gmail.com">leadcloser.sales@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <h5>Location</h5>
+            <p>Coimbatore, Tamil Nadu, India</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">⏰</div>
+          <div>
+            <h5>Business Hours</h5>
+            <p>Mon – Sat: 9:00 AM – 7:00 PM IST</p>
+          </div>
+        </div>
+
+        <div style="margin-top:32px;padding:24px;background:rgba(244,196,48,0.06);border:1px solid rgba(244,196,48,0.2);border-radius:14px">
+          <div style="font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;margin-bottom:10px">💡 Free Discovery Call</div>
+          <p style="font-size:13.5px;color:var(--muted);line-height:1.7">Schedule a free 30-minute strategy call and we'll audit your current lead conversion process and show you exactly where you're losing revenue.</p>
+        </div>
+      </div>
+
+      <div class="contact-form fade-up fade-up-delay-2">
+        <h3>Send Us a Message</h3>
+        <p>We typically respond within 2 hours during business hours.</p>
+        <div id="contactFormWrap">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="fname" placeholder="Rahul Sharma">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="fphone" placeholder="+91 98765 43210">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="femail" placeholder="rahul@company.com">
+          </div>
+          <div class="form-group">
+            <label>Your Industry</label>
+            <select id="findustry">
+              <option value="">Select your industry</option>
+              <option>Real Estate</option>
+              <option>Insurance & Finance</option>
+              <option>Education & Training</option>
+              <option>Service-Based Business</option>
+              <option>FMCG / Consumer Products</option>
+              <option>Industrial / B2B</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Monthly Lead Volume</label>
+            <select id="fleads">
+              <option value="">How many leads per month?</option>
+              <option>Less than 50</option>
+              <option>50 – 200</option>
+              <option>200 – 500</option>
+              <option>500 – 1000</option>
+              <option>1000+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="fmessage" placeholder="Tell us about your business and what challenge you're facing with lead conversion..."></textarea>
+          </div>
+          <button class="btn btn-primary form-submit" onclick="submitForm()">
+            Send Message & Get Free Quote →
+          </button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <span class="check">✅</span>
+          <h4>Message Received!</h4>
+          <p>Thank you! Our team will reach out to you within 2 hours with a customised proposal for your business.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA BANNER
+     ============================================================ -->
+<section id="cta-banner">
+  <div class="container">
+    <div class="cta-inner fade-up">
+      <div class="tag">Ready to Scale?</div>
+      <span class="cta-tagline">"We don't just handle leads — we convert them into customers."</span>
+      <h2>Stop Losing Revenue.<br>Start <span class="highlight">Closing Deals</span> Today.</h2>
+      <p>Your competitors are calling your leads. Every hour you wait is a customer you're giving away. Let LeadCloser Solutions be your unfair advantage.</p>
+      <div class="cta-btns">
+        <a href="#contact" class="btn btn-primary" style="font-size:15px;padding:18px 40px">Start Converting Leads →</a>
+        <a href="tel:+918075543503" class="btn btn-outline" style="font-size:15px;padding:18px 40px">📞 Call Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="2" y="12" width="3" height="8" rx="1" fill="#4CAF50"/>
+              <rect x="6.5" y="8" width="3" height="12" rx="1" fill="#2E7D32"/>
+              <rect x="11" y="5" width="3" height="15" rx="1" fill="#1565C0"/>
+              <rect x="15.5" y="2" width="3" height="18" rx="1" fill="#1976D2"/>
+              <path d="M3 14 L9 8 L13 10 L19 3" stroke="#F4C430" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17 2 L20 2 L20 5" stroke="#F4C430" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <strong>Lead<span>Closer</span></strong>
+            <small>Solutions</small>
+          </div>
+        </a>
+        <p>India's premier result-driven lead conversion service. We turn enquiries into paying customers through professional communication and structured follow-ups.</p>
+        <div class="social-links">
+          <a class="social-link" href="#" title="LinkedIn">in</a>
+          <a class="social-link" href="#" title="Instagram">📷</a>
+          <a class="social-link" href="#" title="Facebook">f</a>
+          <a class="social-link" href="#" title="Twitter">𝕏</a>
+          <a class="social-link" href="#" title="YouTube">▶</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#how">How We Work</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Lead Conversion</a></li>
+          <li><a href="#services">Follow-Up Closing</a></li>
+          <li><a href="#services">Appointment Setting</a></li>
+          <li><a href="#services">Customer Engagement</a></li>
+          <li><a href="#services">Call Support</a></li>
+          <li><a href="#services">Multi-Language</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><span class="fi">📞</span> <a href="tel:+918075543503" style="color:inherit">+91 8075543503</a></li>
+          <li><span class="fi">📧</span> <a href="mailto:leadcloser.sales@gmail.com" style="color:inherit;word-break:break-all">leadcloser.sales@gmail.com</a></li>
+          <li><span class="fi">📍</span> Coimbatore, Tamil Nadu, India</li>
+          <li><span class="fi">⏰</span> Mon–Sat, 9AM–7PM IST</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 LeadCloser Solutions. All rights reserved.</p>
+      <p class="made">Designed with <span>♥</span> in Coimbatore, India</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+
+// Intersection Observer for fade-up
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// FAQ toggle
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(o => o.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Contact form
+function submitForm() {
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  if (!name || !phone) {
+    alert('Please enter your name and phone number to continue.');
+    return;
+  }
+  document.getElementById('contactFormWrap').style.display = 'none';
+  const success = document.getElementById('formSuccess');
+  success.classList.add('show');
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 72;
+      window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+    }
+  });
+});
+
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current
+      ? 'var(--accent)'
+      : 'rgba(255,255,255,0.7)';
+  });
+});
+</script>
+</body>
+</html>
